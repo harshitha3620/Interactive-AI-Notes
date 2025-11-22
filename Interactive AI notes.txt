@@ -1,0 +1,64 @@
+# Simple Note-Taking System using Dictionary
+
+def add_note(notes_db):
+    title = input("Enter note title: ")
+    content = input("Enter note content: ")
+    notes_db[title] = content
+    print("Note added successfully!")
+
+def list_notes(notes_db):
+    if notes_db:
+        print("Your notes:")
+        for title in notes_db:
+            print("-", title)
+    else:
+        print("No notes available.")
+
+def retrieve_note(notes_db):
+    title = input("Enter note title to retrieve: ")
+    if title in notes_db:
+        print(f"{title}: {notes_db[title]}")
+    else:
+        print("Note not found.")
+
+def count_notes(notes_db):
+    print(f"Total notes: {len(notes_db)}")
+
+def delete_note(notes_db):
+    title = input("Enter note title to delete: ")
+    if title in notes_db:
+        del notes_db[title]
+        print("Note deleted!")
+    else:
+        print("Note not found.")
+
+def main():
+    notes_db = {}
+    while True:
+        print("\nNote-Taking System")
+        print("1. Add Note")
+        print("2. List All Notes")
+        print("3. Retrieve Note")
+        print("4. Count Notes")
+        print("5. Delete Note")
+        print("6. Quit")
+        choice = input("Enter choice: ")
+
+        if choice == "1":
+            add_note(notes_db)
+        elif choice == "2":
+            list_notes(notes_db)
+        elif choice == "3":
+            retrieve_note(notes_db)
+        elif choice == "4":
+            count_notes(notes_db)
+        elif choice == "5":
+            delete_note(notes_db)
+        elif choice == "6":
+            print("Goodbye!")
+            break
+        else:
+            print("Invalid choice. Please try again.")
+
+if __name__ == "__main__":
+    main()
